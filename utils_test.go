@@ -18,3 +18,23 @@ func TestFmapAddOne(t *testing.T) {
 		t.Errorf("Expected: %v, but got: %v", expected1, actual1)
 	}
 }
+
+func TestSumInt(t *testing.T) {
+	list := []int{1,2,3,4,5,-1,-2,4}
+	expected := 16
+	actual := sum(list)
+
+	if expected != actual {
+		t.Errorf("Expected: %v, but go: %v", expected, actual)
+	}
+}
+
+func TestSumString(t *testing.T) {
+	list := []string{"hello", " ", "there"}
+	expected := "hello there"
+	actual := sum(list)
+
+	if expected != actual {
+		t.Errorf("Expected: %v, but go: %v", expected, actual)
+	}
+}
