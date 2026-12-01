@@ -12,8 +12,8 @@ func day1_part1(data string) (result int) {
 	ids := make([]int, len(ids_str))
 
 	for i, id := range ids_str {
-		int_id, _ := strconv.ParseInt(id, 10, 64)
-		ids[i] = int(int_id)
+		int_id, _ := strconv.Atoi(id)
+		ids[i] = int_id
 	}
 	freqs := make(map[int]int)
 
@@ -35,8 +35,8 @@ func day1_part2(data string) (result int) {
 	ids := make([]int, len(ids_str))
 
 	for i, id := range ids_str {
-		int_id, _ := strconv.ParseInt(id, 10, 64)
-		ids[i] = int(int_id)
+		int_id, _ := strconv.Atoi(id)
+		ids[i] = int_id
 	}
 	freqs := make(map[int]int)
 
