@@ -1,6 +1,7 @@
 package main
 
 import (
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -16,21 +17,17 @@ func day1_part1(data string) (result int) {
 	}
 	freqs := make(map[int]int)
 
-	keys := make([]int, 0, len(freqs))
-
 	for _, id := range ids {
 		freqs[id] += 1
 	}
 
-	for key := range freqs {
-		keys = append(keys, key)
-	}
-
-	sort.SliceStable(keys, func(i, j int) bool {
-		return freqs[keys[i]] > freqs[keys[j]]
+	sort.SliceStable(ids, func(i, j int) bool {
+		return freqs[ids[i]] > freqs[ids[j]]
 	})
 
-	return keys[0] * keys[1] * keys[2]
+	unique := slices.Compact(ids)
+
+	return unique[0] * unique[1] * unique[2]
 }
 
 func day1_part2(data string) (result int) {
@@ -43,19 +40,15 @@ func day1_part2(data string) (result int) {
 	}
 	freqs := make(map[int]int)
 
-	keys := make([]int, 0, len(freqs))
-
 	for _, id := range ids {
 		freqs[id] += 1
 	}
 
-	for key := range freqs {
-		keys = append(keys, key)
-	}
-
-	sort.SliceStable(keys, func(i, j int) bool {
-		return freqs[keys[i]] < freqs[keys[j]]
+	sort.SliceStable(ids, func(i, j int) bool {
+		return freqs[ids[i]] < freqs[ids[j]]
 	})
 
-	return keys[0] * keys[1] * keys[2]
+	unique := slices.Compact(ids)
+
+	return unique[0] * unique[1] * unique[2]
 }
