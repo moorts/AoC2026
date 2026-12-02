@@ -52,3 +52,11 @@ func day1_part2(data string) (result int) {
 
 	return unique[0] * unique[1] * unique[2]
 }
+
+func day1(part int, data string) int {
+	if part == 1 {
+		return day1_part1(data)
+	} else {
+		return day1_part2(data)
+	}
+}
