@@ -1,6 +1,7 @@
 package main
 
 import (
+	"reflect"
 	"slices"
 	"testing"
 )
@@ -36,6 +37,25 @@ func TestSumString(t *testing.T) {
 
 	if expected != actual {
 		t.Errorf("Expected: %v, but go: %v", expected, actual)
+	}
+}
+
+func TestFrequencyTable(t *testing.T) {
+	input := []int{1, 2, 3, 2, 1, 5, 7, 4, 3, 3, 1, 2, 3}
+
+	expected := map[int]int{
+		1: 3,
+		2: 3,
+		3: 4,
+		4: 1,
+		5: 1,
+		7: 1,
+	}
+
+	actual := FrequencyTable(input)
+
+	if !reflect.DeepEqual(expected, actual) {
+		t.Errorf("Expected: %v, but got: %v", expected, actual)
 	}
 }
 

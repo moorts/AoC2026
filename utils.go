@@ -48,6 +48,16 @@ func reduce[IN any, OUT any](slice []IN, initial OUT, f func(OUT, IN) OUT) OUT {
 	return acc
 }
 
+func FrequencyTable[T comparable](input []T) map[T]int {
+	freqs := make(map[T]int)
+
+	for _, el := range input {
+		freqs[el] += 1
+	}
+
+	return freqs
+}
+
 type ShortestPath[T any] struct {
 	path []T
 	cost int
@@ -60,6 +70,7 @@ type Graph[T comparable] struct {
 	edge_weights map[T][]int
 }
 
+/* Implementation of Dijkstra's Algorithm for Shortest Paths */
 func (g *Graph[T]) shortestPath(source T, destination T) (result ShortestPath[T]) {
 	if source == destination {
 		result.path = []T{source}
