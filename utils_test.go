@@ -1,7 +1,6 @@
 package main
 
 import (
-	"fmt"
 	"slices"
 	"testing"
 )
@@ -67,7 +66,38 @@ func TestDijkstra(t *testing.T) {
 
 	path1 := g.shortestPath(0, 3)
 	path2 := g.shortestPath(0, 4)
+	path3 := g.shortestPath(0, 0)
 
-	fmt.Println(path1)
-	fmt.Println(path2)
+	expected_path1 := []int{0, 1, 2, 3}
+	expected_path2 := []int{0, 1, 4}
+	expected_path3 := []int{0}
+
+	expected_cost1 := 9
+	expected_cost2 := 10
+	expected_cost3 := 0
+
+	if !slices.Equal(expected_path1, path1.path) {
+		t.Errorf("Expected: %v, but go: %v", expected_path1, path1.path)
+	}
+
+	if !slices.Equal(expected_path2, path2.path) {
+		t.Errorf("Expected: %v, but go: %v", expected_path2, path2.path)
+	}
+
+	if !slices.Equal(expected_path3, path3.path) {
+		t.Errorf("Expected: %v, but go: %v", expected_path3, path3.path)
+	}
+
+	if expected_cost1 != path1.cost {
+		t.Errorf("Expected: %v, but go: %v", expected_cost1, path1.cost)
+	}
+
+	if expected_cost2 != path2.cost {
+		t.Errorf("Expected: %v, but go: %v", expected_cost2, path2.cost)
+	}
+
+	if expected_cost3 != path3.cost {
+		t.Errorf("Expected: %v, but go: %v", expected_cost3, path3.cost)
+	}
+
 }

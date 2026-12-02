@@ -49,8 +49,8 @@ func reduce[IN any, OUT any](slice []IN, initial OUT, f func(OUT, IN) OUT) OUT {
 }
 
 type ShortestPath[T any] struct {
-	path   []T
-	length int
+	path []T
+	cost int
 }
 
 type Graph[T comparable] struct {
@@ -61,6 +61,12 @@ type Graph[T comparable] struct {
 }
 
 func (g *Graph[T]) shortestPath(source T, destination T) (result ShortestPath[T]) {
+	if source == destination {
+		result.path = []T{source}
+		result.cost = 0
+		return
+	}
+
 	pq := make(PriorityQueue[T], 1)
 	pq[0] = &Item[T]{
 		value:    source,
@@ -99,7 +105,7 @@ func (g *Graph[T]) shortestPath(source T, destination T) (result ShortestPath[T]
 
 	if !ok {
 		// No path found
-		result.length = -1
+		result.cost = -1
 		return
 	}
 
@@ -113,7 +119,7 @@ func (g *Graph[T]) shortestPath(source T, destination T) (result ShortestPath[T]
 	}
 
 	result.path = path
-	result.length = length
+	result.cost = length
 
 	return
 }
