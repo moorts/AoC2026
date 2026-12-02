@@ -1,6 +1,7 @@
 package main
 
 import (
+	"fmt"
 	"slices"
 	"testing"
 )
@@ -40,5 +41,33 @@ func TestSumString(t *testing.T) {
 }
 
 func TestDijkstra(t *testing.T) {
-	adj_array := map[int][]int{{{1, 4}, {2, 8}}, {{0, 4}, {4, 6}, {2,3}}, {{0, 8}, {3, 2}, {1,3}}, {{2, 2}, {4, 10}}, {{1, 6}, {3, 10}}}, src = 0 
+	nodes := []int{0, 1, 2, 3, 4}
+
+	adj_array := map[int][]int{
+		0: []int{1, 2},
+		1: []int{0, 4, 2},
+		2: []int{0, 3, 1},
+		3: []int{2, 4},
+		4: []int{1, 3},
+	}
+
+	weights := map[int][]int{
+		0: []int{4, 8},
+		1: []int{4, 6, 3},
+		2: []int{8, 2, 3},
+		3: []int{2, 10},
+		4: []int{6, 10},
+	}
+
+	g := &Graph[int]{
+		nodes:        nodes,
+		neighbors:    adj_array,
+		edge_weights: weights,
+	}
+
+	path1 := g.shortestPath(0, 3)
+	path2 := g.shortestPath(0, 4)
+
+	fmt.Println(path1)
+	fmt.Println(path2)
 }

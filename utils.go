@@ -2,7 +2,6 @@ package main
 
 import (
 	"container/heap"
-	"fmt"
 )
 
 type Summable interface {
@@ -12,9 +11,18 @@ type Summable interface {
 		~string
 }
 
-func debug[T any](value T) {
+type Debuggable interface {
+	~int | ~int8 | ~int16 | ~int32 | ~int64 |
+		~uint | ~uint8 | ~uint16 | ~uint32 | ~uint64 | ~uintptr |
+		~float32 | ~float64 |
+		~string
+}
+
+/*
+func debug[T Debuggable](value T) {
 	fmt.Printf("%q\n", value)
 }
+*/
 
 func fmap[IN any, OUT any](slice []IN, f func(IN) OUT) (result []OUT) {
 	n := len(slice)
@@ -40,6 +48,11 @@ func reduce[IN any, OUT any](slice []IN, initial OUT, f func(OUT, IN) OUT) OUT {
 	return acc
 }
 
+type ShortestPath[T any] struct {
+	path   []T
+	length int
+}
+
 type Graph[T comparable] struct {
 	nodes        []T
 	node_weights map[T]int
@@ -47,7 +60,7 @@ type Graph[T comparable] struct {
 	edge_weights map[T][]int
 }
 
-func (g *Graph[T]) shortestPath(source T, destination T) []T {
+func (g *Graph[T]) shortestPath(source T, destination T) (result ShortestPath[T]) {
 	pq := make(PriorityQueue[T], 1)
 	pq[0] = &Item[T]{
 		value:    source,
@@ -60,7 +73,7 @@ func (g *Graph[T]) shortestPath(source T, destination T) []T {
 	dist[source] = 0
 
 	for pq.Len() > 0 {
-		current := pq.Pop().(*Item[T])
+		current := heap.Pop(&pq).(*Item[T])
 		if current.value == destination {
 			break
 		}
@@ -82,15 +95,25 @@ func (g *Graph[T]) shortestPath(source T, destination T) []T {
 		}
 	}
 
-	// Backtrack to find shortest path
-	path := []T{}
+	length, ok := dist[destination]
 
-	predecessor, ok := prev[destination]
-
-	for ok && predecessor != source {
-		predecessor, ok = prev[destination]
-		path = append(path, predecessor)
+	if !ok {
+		// No path found
+		result.length = -1
+		return
 	}
 
-	return path
+	// Backtrack to find shortest path
+	predecessor, ok := prev[destination]
+	path := []T{predecessor, destination}
+
+	for ok && (predecessor != source) {
+		predecessor, ok = prev[predecessor]
+		path = append([]T{predecessor}, path...)
+	}
+
+	result.path = path
+	result.length = length
+
+	return
 }
