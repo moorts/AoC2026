@@ -40,36 +40,7 @@ func day4_part1(data string) int {
 }
 
 func day4_part2(data string) int {
-	barcode := strings.ReplaceAll(data, "\n", "")
-
-	result := 0
-
-	for i := 1; i < len(barcode)+1; i++ {
-		prefix := barcode[:i]
-
-		possible := []byte(prefix)
-		impossible := false
-
-		for j := i; j < len(barcode); j++ {
-			current := barcode[j]
-			if current != '?' {
-				if possible[j%i] == '?' {
-					possible[j%i] = current
-				} else if possible[j%i] != current {
-					impossible = true
-					break
-				}
-			}
-		}
-
-		if impossible {
-			continue
-		}
-
-		result += i
-		break
-	}
-	return result
+	return day4_part1(strings.ReplaceAll(data, "\n", ""))
 }
 
 func day4(part int, data string) int {
