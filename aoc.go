@@ -15,14 +15,15 @@ var SOLVERS = map[int](func(int, string) int){
 	2: day2,
 	3: day3,
 	4: day4,
+	5: day5,
 }
 
 var SESSION_COOKIE string = "53616c7465645f5fcb56e92b444264f739427de855efcc2e1d8c3fb4cdba0ae97625d4c894a7fd62173d1f812be9f8498c9ea6331d14bfe5487325f8c1142c3d"
 var YEAR int = 2026
-var DAY int = 4
+var DAY int = 5
 
 var SUBMIT bool = false
-var PART int = 1
+var PART int = 2
 var TEST bool = true
 
 func main() {
