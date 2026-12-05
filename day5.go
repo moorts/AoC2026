@@ -69,10 +69,6 @@ func day5_part1(data string) int {
 				source := matches[1]
 				target := matches[2]
 				button := func(state int) int {
-					if state == 0 && source == "0" {
-						res, _ := strconv.Atoi(target)
-						return res
-					}
 					res, _ := strconv.Atoi(strings.ReplaceAll(strconv.Itoa(state), source, target))
 					return res
 				}
@@ -166,10 +162,6 @@ func day5_part2(data string) int {
 				source := matches[1]
 				target := matches[2]
 				button := func(state int) int {
-					if state == 0 && source == "0" {
-						res, _ := strconv.Atoi(target)
-						return res
-					}
 					res, _ := strconv.Atoi(strings.ReplaceAll(strconv.Itoa(state), source, target))
 					return res
 				}
